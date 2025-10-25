@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Number System Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        input, select {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+        h1 {
+            color: #333;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Auto Number System Converter</h1>
+        
+        <label for="inputNumber">Enter the number:</label><br>
+        <input type="text" id="inputNumber" placeholder="Enter number here" oninput="convertNumber()">
+        <br>
+
+        <label for="fromBase">Select base of input number:</label><br>
+        <select id="fromBase" onchange="convertNumber()">
+            <option value="2">Binary (2)</option>
+            <option value="8">Octal (8)</option>
+            <option value="10">Decimal (10)</option>
+            <option value="16">Hexadecimal (16)</option>
+        </select>
+
+        <div class="result">
+            <p><strong>Binary:</strong> <span id="binaryResult"></span></p>
+            <p><strong>Octal:</strong> <span id="octalResult"></span></p>
+            <p><strong>Decimal:</strong> <span id="decimalResult"></span></p>
+            <p><strong>Hexadecimal:</strong> <span id="hexResult"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function convertNumber() {
+            const inputNumber = document.getElementById('inputNumber').value;
+            const fromBase = parseInt(document.getElementById('fromBase').value);
+
+            if (inputNumber === "") {
+                document.getElementById('binaryResult').innerText = "";
+                document.getElementById('octalResult').innerText = "";
+                document.getElementById('decimalResult').innerText = "";
+                document.getElementById('hexResult').innerText = "";
+                return;
+            }
+
+            let decimalValue;
+            try {
+                decimalValue = parseInt(inputNumber, fromBase);
+                if (isNaN(decimalValue)) {
+                    throw "Invalid number for the selected base.";
+                }
+            } catch (error) {
+                alert("Error: " + error);
+                return;
+            }
+
+            // Convert decimal value to other bases
+            document.getElementById('binaryResult').innerText = decimalValue.toString(2);
+            document.getElementById('octalResult').innerText = decimalValue.toString(8);
+            document.getElementById('decimalResult').innerText = decimalValue.toString(10);
+            document.getElementById('hexResult').innerText = decimalValue.toString(16).toUpperCase();
+        }
+    </script>
+</body>
+</html>
